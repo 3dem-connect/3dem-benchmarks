@@ -33,7 +33,6 @@ from writers_responses import write_amt, write_csem, write_tem
 #                 mod.mp.rx[ipatch],
 #                 tx_id=itx+1)
 
-# asd
 
 # # %%  write AMT Impedance Z and Tipper T responses
 
@@ -82,30 +81,30 @@ from writers_responses import write_amt, write_csem, write_tem
 # # #ax = plot_line(mod2.mp.rx[0], mod2.sf[0][0, :, :3], label='sf', ax=ax)
 
 
-# %%
-from plotting import init_fig_ax, plot_line, plot_line_misfit
-from plotting import plot_line_td, plot_line_misfit_td
-from plotting import plot_slice, plot_slice_quiver, plot_slice_quiver_misfit
-# options = ['Et_p1_direct', 'Et_p2_iterative', 'Es_p2_iterative',
-#            'Es_p2_direct']
-# options = ['Es_p1_direct', 'Et_p1_direct', 'Et_p2_direct', 'Et_p1_iterative',
-#            'Et_p2_iterative']
-options = ['AirHSEs_p2_direct', 'Test0n12v3iIter_p2_iterative', 'Test0n12v3iIter_p3_iterative']
-options = ['flipinitRandom_p2_iterative', 'Random_p2_iterative']
+# # %%
+# from plotting import init_fig_ax, plot_line, plot_line_misfit
+# from plotting import plot_line_td, plot_line_misfit_td
+# from plotting import plot_slice, plot_slice_quiver, plot_slice_quiver_misfit
+# # options = ['Et_p1_direct', 'Et_p2_iterative', 'Es_p2_iterative',
+# #            'Es_p2_direct']
+# # options = ['Es_p1_direct', 'Et_p1_direct', 'Et_p2_direct', 'Et_p1_iterative',
+# #            'Et_p2_iterative']
+# options = ['AirHSEs_p2_direct', 'Test0n12v3iIter_p2_iterative', 'Test0n12v3iIter_p3_iterative']
+# options = ['flipinitRandom_p2_iterative', 'Random_p2_iterative']
 
-# options = ['Et_p1_direct', 'Es_p1_direct', #'Et_p2_direct', 'Es_p1_direct', 'Es_p2_direct',
-#            'Et_p1_iterative', 'Es_p1_iterative']
-nf = 0
-ri= 0
-ti = 0
-ci = np.array(['Ex', 'Ey', 'Ez'])
-mod = Results(options[0])
-_, ax = init_fig_ax(ci, figsize=(20, 12), fd=True)
-ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci, ax=ax,
-               tag=options[0])
+# # options = ['Et_p1_direct', 'Es_p1_direct', #'Et_p2_direct', 'Es_p1_direct', 'Es_p2_direct',
+# #            'Et_p1_iterative', 'Es_p1_iterative']
+# nf = 0
+# ri= 0
+# ti = 0
+# ci = np.array(['Ex', 'Ey', 'Ez'])
+# mod = Results(options[0])
+# _, ax = init_fig_ax(ci, figsize=(20, 12), fd=True)
+# ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci, ax=ax,
+#                tag=options[0])
 
 
-for option in options[1:]:
-    mod = Results(option)
-    ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci,
-                   tag=option, ax=ax, markersize=2)
+# for option in options[1:]:
+#     mod = Results(option)
+#     ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci,
+#                    tag=option, ax=ax, markersize=2)
