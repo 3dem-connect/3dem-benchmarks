@@ -19,7 +19,7 @@ from writers_responses import write_amt, write_csem, write_tem
 
 # %%  write CSEM E and H-field repsonses
 
-# options = ['Et_p2_direct', 'Es_p2_direct']
+# options = ['AirHSEt_p1_direct', 'AirHSEt_p2_direct']
 # for option in options:
 #     mod = Results(option)
 #     for ipatch in range(mod.mp.nrx):
@@ -33,6 +33,7 @@ from writers_responses import write_amt, write_csem, write_tem
 #                 mod.mp.rx[ipatch],
 #                 tx_id=itx+1)
 
+# asd
 
 # # %%  write AMT Impedance Z and Tipper T responses
 
@@ -52,23 +53,23 @@ from writers_responses import write_amt, write_csem, write_tem
 # %%  write AMT Impedance Z and Tipper T responses
 
 
-mod= Results('Et_p2_direct')
-options = ['RA_p1_direct', 'RA_p2_direct']
+# mod = Results('Et_p2_direct')
+# options = ['RA_p1_direct', 'RA_p2_direct']
 
-for option in options:
-    for ipat in range(2):
-        datae = np.load('fwd/' + option + f'/em_data_e_{ipat}.npz')
-        datam = np.load('fwd/' + option + f'/em_data_dbdt_{ipat}.npz')
-        data = np.concatenate((datae['field_vals'], datam['field_vals']), 
-                              axis=-1)
-        for itx in range(2):
-            patch_data = data[itx]
-            filename = f"21_11_2026_{option}_Rx{ipat+1:02d}_Tx{itx+1:02d}.dat"
-            write_tem(
-                "../../tem_results/custemx/" + filename,
-                patch_data,
-                datae['time'],
-                mod.mp.rx[ipat])
+# for option in options:
+#     for ipat in range(2):
+#         datae = np.load('fwd/' + option + f'/em_data_e_{ipat}.npz')
+#         datam = np.load('fwd/' + option + f'/em_data_dbdt_{ipat}.npz')
+#         data = np.concatenate((datae['field_vals'], datam['field_vals']),
+#                               axis=-1)
+#         for itx in range(2):
+#             patch_data = data[itx]
+#             filename = f"21_11_2026_{option}_Rx{ipat+1:02d}_Tx{itx+1:02d}.dat"
+#             write_tem(
+#                 "../../tem_results/custemx/" + filename,
+#                 patch_data,
+#                 datae['time'],
+#                 mod.mp.rx[ipat])
 
 
 # # # %%
@@ -82,27 +83,29 @@ for option in options:
 
 
 # %%
+from plotting import init_fig_ax, plot_line, plot_line_misfit
+from plotting import plot_line_td, plot_line_misfit_td
+from plotting import plot_slice, plot_slice_quiver, plot_slice_quiver_misfit
 # options = ['Et_p1_direct', 'Et_p2_iterative', 'Es_p2_iterative',
 #            'Es_p2_direct']
 # options = ['Es_p1_direct', 'Et_p1_direct', 'Et_p2_direct', 'Et_p1_iterative',
 #            'Et_p2_iterative']
-options = ['Es_p2_iterative', 'Et_p1_direct', 'Et_p2_direct']
+options = ['AirHSEs_p2_direct', 'Test0n12v3iIter_p2_iterative', 'Test0n12v3iIter_p3_iterative']
+options = ['flipinitRandom_p2_iterative', 'Random_p2_iterative']
 
 # options = ['Et_p1_direct', 'Es_p1_direct', #'Et_p2_direct', 'Es_p1_direct', 'Es_p2_direct',
 #            'Et_p1_iterative', 'Es_p1_iterative']
-nf = 1
+nf = 0
 ri= 0
 ti = 0
+ci = np.array(['Ex', 'Ey', 'Ez'])
 mod = Results(options[0])
-ax = plot_line(mod.mp.rx[ri], mod.tf[nf][ri][ti, :, :3],
-               label=options[0], figsize=[24, 24])
-# ax = plot_line(mod.mp.rx[ri], mod.pf[nf][ri][ti, :, 3:],
-#                label='pf', ax=ax)
-# ax = plot_line(mod.mp.rx[ri], mod.sf[nf][ri][ti, :, 3:],
-#                label='sf', ax=ax)
+_, ax = init_fig_ax(ci, figsize=(20, 12), fd=True)
+ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci, ax=ax,
+               tag=options[0])
 
 
 for option in options[1:]:
     mod = Results(option)
-    ax = plot_line(mod.mp.rx[ri], mod.tf[nf][ri][ti, :, :3],
-                   label=option, ax=ax, markersize=2)
+    ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci,
+                   tag=option, ax=ax, markersize=2)

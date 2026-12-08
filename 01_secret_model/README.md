@@ -5,6 +5,15 @@
 - All synthetic data are provided as full data sets (including also data below
   the noise level) for 451 RX stations for each method.
 
+- Noisy data should be masked individually by using the provided error data,
+  which are consistent with the errors models applied to the synthetic data.
+  Removing too noisy data will reduce the dat size in the inverse
+  problem significantly.
+
+- The data sets are comparatively dense. We recommend starting inversion test
+  with a subset of choice (not all frequencies, every n-th receiver,
+  not all Tx, ...), fitting also available computational hardware resources.
+
 - Topographic variations in the survey area are present, but smooth and
   within maximum 100 m difference over the complete modeling domain. Inversion
   runs may neglect topography data if this substantially simplifies the
@@ -17,16 +26,12 @@
   the provided z-coordinates of RX stations may not be within the subsurface
   and may be shifted downwards for all or single stations.
 
-- Noisy data should be masked individually by using the provided error data,
-  which are consistent with the errors models applied to the synthetic data.
-
-- Depenending on different inversion codes and available computational
-  resources, it is absolutely possible to keep only every N-th receiver,
-  do not use all components, ...
-
 - The underlying resistivity distribution is not disclosed. Resistivity values
   in the subsurface model are within the common limits of real-world cases and
   all features of the secret model are within 1 km depth from the surface.
+
+- AMT / CSEM / TEM data share common Rx coordinates, CSEM data and TEM data
+  share common Tx
 
 ## Survey Geometry
 
@@ -46,13 +51,19 @@
 
 **1) AMT data**
 
-- Impedance and tipper data are provided as edi-files: *data/noisy.zip*
+- 11 * 41 (451) station receiver grid in a 4 x 4 km area with
+  400 m line and 100 m rx station spacing
+
+- range of receiver stations: -2000 - 2000 m in x and y directions
+
+- Impedance and tipper data are provided as edi-files: *data/amt/noisy.zip*
 
 - Error model: corresponds to the provided variances in the edi files
 
 - Other common error models may be applied as well
 
-- If of interest, the noisefree data are uploaded as well: *data/noisefree.zip*
+- If of interest, the noisefree data are uploaded as well:
+  *data/amt/noisefree.zip*
 
 - The data follow common MT convention as provided, e.g., in the [MT3DINV4 edi
   workshop files](https://mt3dinv4.mtnet.info/Secret_model.html)
@@ -60,18 +71,35 @@
 - Impedance data in the edi files are in (mV/km/nT), and all data are stored
   using the common North-East-Downward (NED) convention of the MT community
 
-- The provided dataset consists of impedance tensor and tipper measurements at
-
-- 11 * 41 (451) station receiver grid in a 4 x 4 km area with
-  400 m line and 100 m stations spacing
-
-- range of receiver stations: -2000 - 2000 m in x and y directions
-
 - coordinates of topo files follow common UTM easting & northing convention
 
 **2) CSEM data**
 
-- added soon
+- 11 * 41 (451) station receiver grid in a 4 x 4 km area with
+  400 m line and 100 m rx station spacing
+
+- range of receiver stations: -2000 - 2000 m in x and y directions
+
+- Tx can be exactly reconstructed from emdata files or consider using a
+  discretization as used in custemx with 10m segments: *data/csem/Tx.zip*
+
+- CSEM data are provided as frequency-domain electromagnetic E-field and
+  B-field responses : *data/csem/csem_noisy_v1.zip*
+
+- CSEM data are stored in East-North-Up (ENU) convention (different for AMT)!
+
+- Data format: Mare2DEM *emdata v2.2* format
+
+- Error model: corresponds to the provided StdErr in the emdata file
+
+- Other common error models may be applied as well
+
+- If of interest, noisefree data are provided here:
+  *data/csem/csem_noisefree.zip*
+
+- E-fields have unit (V/m/A), B fields (nT/A)
+
+- coordinates of topo files follow common UTM easting & northing convention
 
 **3) TEM data**
 

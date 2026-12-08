@@ -20,18 +20,20 @@ sig_vals = {0: 1e-8,
 
 # specify frequencies
 freqs = [1e0, 1e1, 1e2, 1e3, 1e4]
+freqs = [1e0]
 
-# for p in [1, 2]:
-#     for solver in ['direct', 'iterative']:
-#         mp = {'name': f'Et_p{p}_{solver}',
-#               'p': p,
-#               'frequency': freqs,
-#               'sig': sig_vals,
-#               'solver': solver}
+for p in [2]:
+    for solver in ['iterative']:
+        mp = {'name': f'Et_p{p}_{solver}_procn4',
+              'p': p,
+              'frequency': freqs,
+              'sig': sig_vals,
+              'solver': solver}
 
-#         mod = Mod(mesh='meshes/benchmark_mesh_csem.xdmf', mp=mp)
-#         mod.solve(pvd=True)   # pvd=True to export results on global mesh for Paraview
+        mod = Mod(mesh='meshes/benchmark_mesh_csem.xdmf', mp=mp)
+        mod.solve(pvd=True)   # pvd=True to export results on global mesh for Paraview
 
+asddda
 # %% run with secondary field approach alternatively
 
 sig_0 = {0: 1e-8,

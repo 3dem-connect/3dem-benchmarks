@@ -22,9 +22,9 @@ sig_vals = {0: 1e-8,
 
 # specify frequencies
 freqs = [1e0, 1e1, 1e2, 1e3, 1e4]
-
+freqs = [1e2, 1e3, 1e4]
 for p in [1, 2]:
-    for solver in ['direct']:
+    for solver in ['iterative']:
         mp = {'name': f'MT_p{p}_{solver}',
               'mode': 'MT1D',
               'p': p,

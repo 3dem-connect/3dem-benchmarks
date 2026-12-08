@@ -75,7 +75,7 @@ def write_amt(filename, DATA, frequencies, rx_coords,
                 f.write(" ".join(row) + "\n")
 
 def write_csem(filename, DATA, frequencies, rx_coords, tx_id=1,
-               tx_position=None,
+               tx_position=None, ERR=None,
                components=('Ex', 'Ey', 'Ez', 'Hx', 'Hy', 'Hz')):
     """
     Write frequency-domain CSEM data to an ASCII file.
