@@ -1,0 +1,7 @@
+# Benchmark model (air, 500, 5000, plate 10, cylinder 5000 ohm-m)
+# sigma_x sigma_y sigma_z (S/m); row = physical tag - 1
+1.000000e-08 1.000000e-08 1.000000e-08   # tag 1: air
+2.000000e-03 2.000000e-03 2.000000e-03   # tag 2: layer 1
+2.000000e-04 2.000000e-04 2.000000e-04   # tag 3: basement
+1.000000e-01 1.000000e-01 1.000000e-01   # tag 4: plate
+2.000000e-04 2.000000e-04 2.000000e-04   # tag 5: cylinder
