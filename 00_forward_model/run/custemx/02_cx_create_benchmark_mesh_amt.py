@@ -27,11 +27,11 @@ rx2[:, 2] = -0.1
 allrx = np.unique(np.vstack((rx1, rx2)), axis=0)
 rx_tri = mu.refine_rx(allrx, r=5.)
 
-dim = 5e3
+dim = 2e4
 M = BlankWorld(x_dim=[-dim, dim],
                y_dim=[-dim, dim],
                z_dim=[-dim, dim],
-               name='benchmark_mesh_amt',
+               name='benchmark_mesh_amt_v2',
                preserve_edges=True)
 
 # add transmitter: crooked loop transmitter, defined in *synthetic_definitions*
@@ -48,7 +48,7 @@ M.add_cylinder(100., 500., origin=[400., 100., -150.], n_segs=32,
                      dip=90., dip_azimuth=0., cell_size=1e4)
 
 # extend the computational domain (reduce boundary artifacts for low freqs.)
-M.extend_world(x_fact=10., y_fact=10., z_fact=10.)
+M.extend_world(x_fact=10., y_fact=10., z_fact=10., marker=[0, 5])
 
 # call TetGen
 M.call_tetgen(tet_param='-pq1.3aAD')
