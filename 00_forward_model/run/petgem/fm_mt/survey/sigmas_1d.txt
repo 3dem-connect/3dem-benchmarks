@@ -1,0 +1,7 @@
+# Layered model: plate and cylinder take the layer-1 conductivity
+# sigma_x sigma_y sigma_z (S/m); row = physical tag - 1
+1.000000e-08 1.000000e-08 1.000000e-08   # tag 1: air
+2.000000e-03 2.000000e-03 2.000000e-03   # tag 2: layer 1
+2.000000e-04 2.000000e-04 2.000000e-04   # tag 3: basement
+2.000000e-03 2.000000e-03 2.000000e-03   # tag 4: plate -> layer 1
+2.000000e-03 2.000000e-03 2.000000e-03   # tag 5: cylinder -> layer 1
