@@ -13,10 +13,16 @@ second-order edge elements (p2) and MUMPS.
 
 ## Setup
 
-- Mesh: 533,099 tetrahedra (CSEM, TEM) and 489,763 (AMT); 3.4 and 3.1 million unknowns.
+- Mesh: 533,099 tetrahedra (CSEM, TEM) and 489,763 (AMT).
 - Receivers at z = -0.1 m.
 - Result files use the custemx convention: z up, exp(+iωt).
 - TEM: step-on, BDF2 time stepping.
+
+## Cost (MareNostrum 5)
+
+- CSEM: 3,361,750 DOFs, 896 CPUs, 2.3-2.5 min per frequency (2 transmitters).
+- AMT: 3,107,578 DOFs, 896 CPUs, 3.5-3.8 min per frequency (2 polarizations).
+- TEM: 3,361,750 DOFs, 1,120 CPUs, 44 min (2 transmitters, 1,084 time steps).
 
 ## Run
 
