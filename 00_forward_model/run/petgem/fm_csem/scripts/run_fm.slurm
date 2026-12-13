@@ -58,6 +58,6 @@ echo "Loading environment from:  ${ENV_FILE}"
 
 source "${ENV_FILE}"
 
-srun --cpu-bind=core "${EXECUTABLE}" -options_file "${PARAMS_FILE}" \
+srun --hint=nomultithread "${EXECUTABLE}" -options_file "${PARAMS_FILE}" \
     -input_filename "outputs/input_${TAG}.h5" -order "${ORDER}" \
     -output_filename "responses_${TAG}_p${ORDER}" "$@" | tee "outputs/${TAG}_p${ORDER}.log"
