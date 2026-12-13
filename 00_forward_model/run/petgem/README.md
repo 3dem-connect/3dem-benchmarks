@@ -20,9 +20,9 @@ second-order edge elements (p2) and MUMPS.
 
 ## Cost (MareNostrum 5)
 
-- CSEM: 3,361,750 DOFs, 896 CPUs, 2.3-2.5 min per frequency (2 transmitters).
-- AMT: 3,107,578 DOFs, 896 CPUs, 3.5-3.8 min per frequency (2 polarizations).
-- TEM: 3,361,750 DOFs, 1,120 CPUs, 44 min (2 transmitters, 1,084 time steps).
+- CSEM: 3,361,750 dofs, 896 CPUs, 2.3-2.5 min per frequency (2 transmitters).
+- AMT: 3,107,578 dofs, 896 CPUs, 3.7-4.0 min per frequency (2 polarizations).
+- TEM: 3,361,750 dofs, 1,120 CPUs, 44 min (2 transmitters, 1,084 time steps).
 
 ## Run
 
