@@ -9,8 +9,8 @@
 - **Forward benchmark:** A land-based model to calculate forward responses in
   form of EM-fields or MT-data
 
-- **Secret model:** A secret model containng strucutres down to 1km depth to
-  be recovered by 3D inversing
+- **Secret model:** A secret model contaning structures down to 1km depth to
+  be recovered by 3D inversion
 
 - Both examples are designed to work for AMT, CSEM, and TEM setups
 

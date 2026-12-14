@@ -19,12 +19,12 @@ sig_vals = {0: 1e-8,
             2: 1/5000.,
             3: 1/10.,
             4: 1/5000.,
-            5: 1/4000.}
+            5: 1/5000.}
 
 # specify frequencies
 freqs = [1e0, 1e1, 1e2, 1e3, 1e4]
 
-p = 2  # choose 1 or 2, (3 would require other discretization)
+p = 1  # choose 1 or 2, (3 would require other discretization)
 
 for solver in ['direct']: #, 'iterative']:
     mp = {'name': f'MT_p{p}_{solver}',
