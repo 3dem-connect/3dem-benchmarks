@@ -31,8 +31,8 @@ amt2 = read_amt(path + '21_11_2026_MT_p2_direct_Rx01.dat')
 amt2 = AttrDict(**amt2)
 
 
-amt2 = read_amt(path2 + '28_11_2026_MT_p2_direct_Rx01.dat')
-amt2 = AttrDict(**amt2)
+# amt2 = read_amt(path2 + '28_11_2026_MT_p2_direct_Rx01.dat')
+# amt2 = AttrDict(**amt2)
 
 # plot line data
 ci = np.array([0, 2, 1, 3, 4, 5])
