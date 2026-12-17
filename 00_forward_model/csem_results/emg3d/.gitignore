@@ -1,0 +1,4 @@
+# Model and survey from notebook 1 (16 MB); recreated in seconds
+benchmark.h5
+# Responses from notebook 2; recreated in about 25 minutes
+emg3d_responses_*.h5
