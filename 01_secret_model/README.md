@@ -33,6 +33,17 @@
 - AMT / CSEM / TEM data share common Rx coordinates, CSEM data and TEM data
   share common Tx
 
+## Model and data delivery
+
+- Model data should be provided as vtk or similar format which can be imported
+into Paraview or visualized using pyvista
+
+- Model responses should be provided in the same format as the synthetic data
+(AMT: *edi*, CSEM: *emdata*, TEM: to be specified)
+
+- If the noise-free synthetic data are used for testing other error models,
+use the same data formats to upload the alternative error models as well
+
 ## Survey Geometry
 
 - The secret model is based on inversion results of a real EM case study and

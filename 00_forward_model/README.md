@@ -15,7 +15,7 @@
 - Any single combination of one of the Rx and one of the Tx is possible
 
 - Consider providing results using the suggested
-[Data format](#data-format-to-provide-simulation-results))
+[Data format](#data-format-to-provide-simulation-results)
 
 - This model may serve as basis for further modifications, such as up- or down-
 scaling to mimic shallower or deeper exploration scales, or include topography
