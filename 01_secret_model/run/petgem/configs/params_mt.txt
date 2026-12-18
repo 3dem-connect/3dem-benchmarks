@@ -1,0 +1,3 @@
+-im_mt_components            Zxx,Zxy,Zyx,Zyy,Tzx,Tzy
+-im_mt_error_floor_z         0.02
+-im_mt_error_floor_t         0.005

@@ -1,0 +1,2 @@
+-im_data_components          Ex,Ey,Hx,Hy,Hz
+-im_error_level              0.01

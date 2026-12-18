@@ -1,0 +1,5 @@
+-im_max_iter                 80
+-im_lambda                   0.1
+-im_rms_tol                  1.05
+-im_precond_probes           8
+-im_snapshot_interval        10
