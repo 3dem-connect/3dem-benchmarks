@@ -1,0 +1,22 @@
+Surface Loop(1) = {3, 4, 5, 6, 7, 2, 1};
+Volume(1) = {1};
+Physical Volume("Air", 1) = {1};
+Surface Loop(2) = {13, 14, 15, 16, 17, 2, 8, 9, 10, 11, 12};
+Volume(2) = {2};
+Physical Volume("Earth", 2) = {2};
+Surface Loop(3) = {8, 9, 10, 11, 12, 1};
+Volume(3) = {3};
+Physical Volume("Core", 3) = {3};
+
+Field[1] = Box;
+Field[1].VIn = 60;
+Field[1].VOut = 8060;
+Field[1].XMin = -2100; Field[1].XMax = 2100;
+Field[1].YMin = -2100; Field[1].YMax = 2100;
+Field[1].ZMin = -100; Field[1].ZMax = 50;
+Field[1].Thickness = 40000;
+Background Field = 1;
+Mesh.MeshSizeExtendFromBoundary = 0;
+Mesh.MeshSizeFromPoints = 0;
+Mesh.MeshSizeFromCurvature = 0;
+Mesh.MshFileVersion = 2.2;
