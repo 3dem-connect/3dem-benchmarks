@@ -24,7 +24,7 @@ for option in options:
     mod = Results(option)
     for ipatch in range(mod.mp.nrx):
         patch_data = [mod.tf[jf][ipatch] for jf in range(mod.mp.nf)]
-        filename = f"21_11_2026_{option}_Rx{ipatch+1:02d}.dat"
+        filename = f"17_12_2026_{option}_Rx{ipatch+1:02d}.dat"
         write_amt(
             "../../amt_results/custemx/" + filename,
             patch_data,

@@ -21,17 +21,17 @@ sig_vals = {0: 1e-8,
 # specify frequencies
 freqs = [1e0, 1e1, 1e2, 1e3, 1e4]
 
-p = 1  # choose 1 or 2, (3 would require other discretization)
+p = 2  # choose 1 or 2, (3 would require other discretization)
 
-for solver in ['direct', 'iterative']:
-    mp = {'name': f'Et_p{p}_{solver}_procn4',
-            'p': p,
-            'frequency': freqs,
-            'sig': sig_vals,
-            'solver': solver}
+# for solver in ['direct', 'iterative']:
+#     mp = {'name': f'Et_p{p}_{solver}_procn4',
+#             'p': p,
+#             'frequency': freqs,
+#             'sig': sig_vals,
+#             'solver': solver}
 
-    mod = Mod(mesh='meshes/benchmark_mesh_csem.xdmf', mp=mp)
-    mod.solve(pvd=True)   # pvd=True to export results for Paraview
+#     mod = Mod(mesh='meshes/benchmark_mesh_csem.xdmf', mp=mp)
+#     mod.solve(pvd=True)   # pvd=True to export results for Paraview
 
 # %% run with secondary field approach alternatively
 
@@ -43,7 +43,7 @@ sig_0 = {0: 1e-8,
 
 
 for solver in ['direct', 'iterative']:
-    mp = {'name': f'Es_p{p}_{solver}',
+    mp = {'name': f'Es_p{p}_{solver}_procn4',
             'p': p,
             'approach': 'Es',
             'frequency': freqs,

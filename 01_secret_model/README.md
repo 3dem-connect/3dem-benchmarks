@@ -110,6 +110,8 @@ use the same data formats to upload the alternative error models as well
 
 - E-fields have unit (V/m/A), B fields (nT/A)
 
+- Most codes likely need to scale data and errors with the Tx length (3 km)
+
 - coordinates of topo files follow common UTM easting & northing convention
 
 **3) TEM data**

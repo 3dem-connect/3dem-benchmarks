@@ -9,6 +9,7 @@
 # ########################################################################### #
 
 import numpy as np
+import custemx as cx
 from custemx.plot import Results
 from custemx.plot import plot_line
 
@@ -82,9 +83,9 @@ from writers_responses import write_amt, write_csem, write_tem
 
 
 # %%
-from plotting import init_fig_ax, plot_line, plot_line_misfit
-from plotting import plot_line_td, plot_line_misfit_td
-from plotting import plot_slice, plot_slice_quiver, plot_slice_quiver_misfit
+from custemx.plot import init_fig_ax, plot_line, plot_line_misfit
+from custemx.plot import plot_line_td, plot_line_misfit_td
+from custemx.plot import plot_slice, plot_slice_quiver, plot_slice_quiver_misfit
 # options = ['Et_p1_direct', 'Et_p2_iterative', 'Es_p2_iterative',
 #            'Es_p2_direct']
 # options = ['Es_p1_direct', 'Et_p1_direct', 'Et_p2_direct', 'Et_p1_iterative',
@@ -92,19 +93,38 @@ from plotting import plot_slice, plot_slice_quiver, plot_slice_quiver_misfit
 options = ['AirHSEs_p2_direct', 'Test0n12v3iIter_p2_iterative', 'Test0n12v3iIter_p3_iterative']
 options = ['flipinitRandom_p2_iterative', 'Random_p2_iterative']
 
-options = ['Et_p1_direct', 'Es_p1_direct', #'Et_p2_direct', 'Es_p1_direct', 'Es_p2_direct',
-           'Et_p1_iterative', 'Es_p1_iterative']
+options = ['Et_p1_direct_procn4', 'Es_p1_direct', #'Et_p2_direct', 'Es_p1_direct', 'Es_p2_direct',
+           'Et_p1_iterative_procn4', 'Es_p1_iterative']
+
+# options = ['Et_p1_direct_stretched', 'Es_p1_direct_procn4', #'Et_p2_direct', 'Es_p1_direct', 'Es_p2_direct',
+#            'Et_p2_direct_stretched', 'Es_p1_direct_stretched']
+
+
+options = ['Es_p2_direct_stretched', 'Es_p1_direct_stretched',
+           'Et_p2_direct_stretched', 'Es_p1_iterative_stretched']
+            
+           
 nf = 0
 ri= 0
 ti = 0
 ci = np.array(['Ex', 'Ey', 'Ez'])
+#ci = np.array(['Hx', 'Hy', 'Hz'])
 mod = Results(options[0])
 _, ax = init_fig_ax(ci, figsize=(20, 12), fd=True)
-ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci, ax=ax,
-               tag=options[0])
 
 
-for option in options[1:]:
+for option in options:
     mod = Results(option)
-    ax = plot_line(mod.mp.rx[ri], mod.tf[:][ri][ti], cmp=ci,
+    ax = plot_line(mod.mp.rx[ri], mod.tf[nf][ri][ti], cmp=ci,
                    tag=option, ax=ax, markersize=2)
+
+
+asd
+_, ax = init_fig_ax(ci, figsize=(20, 12), fd=True)
+
+mod0 = Results(options[3])
+for option in options[:3]:
+    mod = Results(option)
+    ax = plot_line_misfit(mod.mp.rx[ri], mod.tf[nf][ri][ti], 
+                          mod0.tf[nf][ri][ti], cmp=ci,
+                          tag=option, ax=ax, markersize=2)

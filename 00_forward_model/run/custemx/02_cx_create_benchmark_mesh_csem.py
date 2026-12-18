@@ -44,7 +44,7 @@ allrx = allrx[~np.any(np.isclose(allrx[:, 0, None], x_remove), axis=1)]
 rx_tri = mu.refine_rx(allrx, r=5.)
 
 # %% create mesh with Tx for CSEM / TEM
-dim = 5e3
+dim = 2e4
 M = BlankWorld(x_dim=[-dim, dim],
                y_dim=[-dim, dim],
                z_dim=[-dim, dim],
@@ -69,4 +69,4 @@ M.add_cylinder(100., 500., origin=[400., 100., -150.], n_segs=32,
 M.extend_world(x_fact=10., y_fact=10., z_fact=10.)
 
 # call TetGen
-M.call_tetgen(tet_param='-pq1.3aAD')
+M.call_tetgen(tet_param='-pq1.4/12aAD')

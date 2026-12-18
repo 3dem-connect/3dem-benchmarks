@@ -24,15 +24,14 @@ sig_vals = {0: 1e-8,
 # specify frequencies
 freqs = [1e0, 1e1, 1e2, 1e3, 1e4]
 
-p = 1  # choose 1 or 2, (3 would require other discretization)
+# choose p 1 or 2, (3 would require other discretization)
 
-for solver in ['direct']: #, 'iterative']:
-    mp = {'name': f'MT_p{p}_{solver}',
-          'mode': 'MT1D',
-          'p': p,
-          'frequency': freqs,
-          'sig': sig_vals,
-          'solver': solver}
+for p in [1, 2]:
+      mp = {'name': f'MT_p{p}',
+            'mode': 'MT1D',
+            'p': p,
+            'frequency': freqs,
+            'sig': sig_vals}
 
-    mod = Mod(mesh='meshes/benchmark_mesh_amt_v2.xdmf', mp=mp)
-    mod.solve()   # pvd=True to export results on global mesh for Paraview
+      mod = Mod(mesh='meshes/benchmark_mesh_amt.xdmf', mp=mp)
+      mod.solve()   # pvd=True to export results on global mesh for Paraview

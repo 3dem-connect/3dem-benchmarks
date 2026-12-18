@@ -25,17 +25,17 @@ class AttrDict(dict):
 # %%
 path = '../../amt_results/custemx/'
 path2 = '../../amt_results/petgem/'
-amt = read_amt(path + '21_11_2026_MT_p1_direct_Rx01.dat')
+amt = read_amt(path + '17_12_2026_MT_p1_direct_Rx01.dat')
 amt = AttrDict(**amt)
-amt2 = read_amt(path + '21_11_2026_MT_p2_direct_Rx01.dat')
+amt2 = read_amt(path + '17_12_2026_MT_p2_direct_Rx01.dat')
 amt2 = AttrDict(**amt2)
 
 
-# amt2 = read_amt(path2 + '28_11_2026_MT_p2_direct_Rx01.dat')
+# amt2 = read_amt(path2 + '13_12_2026_MT_p2_direct_Rx01.dat')
 # amt2 = AttrDict(**amt2)
 
 # plot line data
-ci = np.array([0, 2, 1, 3, 4, 5])
+ci = np.array([0, 1, 2, 3, 4, 5])
 _, ax = init_fig_ax(amt.cmp[ci], figsize=(20, 12))
 
 for fi in range(len(amt.f)):
@@ -46,7 +46,7 @@ for fi in range(len(amt.f)):
     plot_line(amt.rx, amt2.data, amt.cmp[ci], ax=ax,
               fi=fi, freq=amt.f[fi], linestyle='--', color='k', tag='Etp2')
 
-#plt.savefig('ZT_resp_p1p2_profile.png', bbox_inches='tight')
+plt.savefig('ZT_resp_p1p2_profile.png', bbox_inches='tight')
 
 # plot line misfit
 _, ax = init_fig_ax(amt.cmp[ci], figsize=(20, 12))
@@ -58,4 +58,4 @@ for fi in range(len(amt.f)):
               tag='Misfit p1 p2', scale='symlog')
 
 
-#plt.savefig('ZT_misf_p1p2_profile.png', bbox_inches='tight')
+plt.savefig('ZT_misf_p1p2_profile.png', bbox_inches='tight')
