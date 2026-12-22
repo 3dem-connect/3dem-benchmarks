@@ -20,11 +20,12 @@
   computational setup. In this case, modify Rx height to zero or below surface.
 
 - The elevation of the receiver stations is alaways positive and corresponds to
-  the height of the stations based on the digital elevation model (DEM) -1 m in
-  the model domain used for creating the synthetic data. Depending on cell
-  sizes and interpolation procedures for DEM data in different codes,
-  the provided z-coordinates of RX stations may not be within the subsurface
-  and may be shifted downwards for all or single stations.
+  the height of the stations based on the digital elevation model (DEM). In
+  custemx, Rx stations for data evaluation were positioned 1 m below the
+  surface as discretized in the finite-element meshes after DEM interpolation.
+  Depending on cell sizes and interpolation procedures for DEM data in
+  different codes, the provided z-coordinates of RX stations may not be within
+  the subsurface and may be shifted downwards for all or single stations.
 
 - The underlying resistivity distribution is not disclosed. Resistivity values
   in the subsurface model are within the common limits of real-world cases and
@@ -51,12 +52,12 @@ use the same data formats to upload the alternative error models as well
   origin. Correspondingly, the measured field data of all EM data types cover
   a 4 x 4 km area and the provided topography data fit to the synthetic origin.
 
-- Origin of local coordinate system:
-    * lat, lon = [3°, 3°]
-    * easting, northing = [500000.0, 331593.1795450], UTM zone 31N
-
 - Topography data are provided as ESRI ASCII grid and xyz file in the
   *data/topo.zip* directory
+
+- All data in the edi and emdata files are centered around the synthetic origin
+    * lat, lon = [3°, 3°]
+    * easting, northing = [500000.0, 331593.1795450], UTM zone 31N
 
 ## Data description
 
@@ -108,9 +109,25 @@ use the same data formats to upload the alternative error models as well
 - If of interest, noisefree data are provided here:
   *data/csem/csem_noisefree.zip*
 
-- E-fields have unit (V/m/A), B fields (nT/A)
+- Tx and Rx coordinates in the emdata files match the origin of the secret
+  model data sets which is lat, lon = [3°, 3°]
 
-- Most codes likely need to scale data and errors with the Tx length (3 km)
+- The origin of the local coordinate system used to define the Tx files
+  (*data/csem/Tx.zip*) for the custemx simulations is lat, lon = [0°, 0°];
+  moving the tx coordinates by easting, northing = [500000.0, 331593.1795450],
+  would shift the Tx to the lat, lon = [3°, 3°] coordinate frame
+
+- Transmitters heights are based on the mesh used for synthetic data creation,
+  using exactly the provided z-values must not work with other discretizations
+  as surface topography is mapped uniquely in each code. Tx should be placed
+  exactly following the surface in the computational domains
+
+- E-fields as provided in the emdata fieles have the unit (V/(A·m^2)),
+  B fields as provided in the emdata fieles have the unit (T/A)
+
+- Responses were computed for a current of 1A and the correct physical length
+  of the transmitters. Most codes likely need to scale data and errors with the
+  Tx length (3 km), B fields may require scaling of 1e-9 (from T to nT)
 
 - coordinates of topo files follow common UTM easting & northing convention
 

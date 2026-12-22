@@ -32,7 +32,7 @@
   *main* branch, for providing updates, please use the *edit* branch or create
   additional branches if required
 
-- This is just the beginning of a community-driven repository. Its future
+- This is the beginning of a community-driven repository. Its future
   direction and development will depend on the interest, feedback, and
   engagement of the community.
 

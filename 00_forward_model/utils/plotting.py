@@ -76,7 +76,7 @@ def plot_line(pos: np.ndarray, field: np.ndarray, cmp: list[str],
 
 def plot_line_td(pos: np.ndarray, field: np.ndarray, cmp: list[str],
                  axis: int = 0, ax: np.ndarray | None = None,
-                 tag: str = '', ti: int = 0, time: float = 0.,
+                 tag: str = '', ti: int = 0, time: float = 0., nlabel=10,
                  **kwargs: object) -> np.ndarray:
     """Plot transient electromagnetic field components along a profile."""
 
@@ -85,7 +85,6 @@ def plot_line_td(pos: np.ndarray, field: np.ndarray, cmp: list[str],
 
     units = {'E': 'mV/m', 'd': 'nT/s'}
     scaling = {'E': 1e3, 'd': 1e9}
-    nlabel=10
 
     x = pos[:, axis]
 
@@ -118,7 +117,7 @@ def plot_line_td(pos: np.ndarray, field: np.ndarray, cmp: list[str],
                                 for line in axi.lines])
 
         ymin, ymax = np.nanmin(limits), np.nanmax(limits)
-        linthresh = np.nanmax(np.abs(limits)) * 1e-10
+        linthresh = np.nanmax(np.abs(limits)) * 1e-6
 
         for axi in ax[row, :]:
             axi.set_yscale('symlog', linthresh=linthresh)
@@ -131,7 +130,7 @@ def plot_line_misfit(pos: np.ndarray, field: np.ndarray, ref: np.ndarray,
                      cmp: list[str], axis: int = 0,
                      ax: np.ndarray | None = None, tag: str = '',
                      fi: int = 0, freq: float = 0., lim: float = 10.,
-                     scale: str = 'linear', linthresh: float = 1.,
+                     scale: str = 'symlog', linthresh: float = 0.1,
                      **kwargs: object) -> np.ndarray:
     """Plot percentage real and imaginary electromagnetic field misfits."""
 

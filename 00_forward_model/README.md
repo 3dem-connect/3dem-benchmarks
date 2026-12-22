@@ -49,10 +49,10 @@ and receivers at the surface (blue dots); resistivity values are indicated.*
 
 - **2 possible Rx**:
     - [Central Rx profile](./setup/rx_line.dat):<br>
-        4km from x=-2000 to x=2000, y=0, z=0
+        3km from x=-1500 to x=1500, y=0, z=0
     - [Receiver grid](./setup/rx_grid.dat):<br>
-        4km * 800m with 50m inline x 100m point spacing
-        x/y from (-2000., -400) to (2000, 400) m
+        3km * 800m with 50m inline x 100m point spacing
+        x/y from (-1500., -400) to (1500, 400) m
 
 - **Anomaly description**
     - eastern anomaly: thin plate, tilted
@@ -90,6 +90,12 @@ and receivers at the surface (blue dots); resistivity values are indicated.*
     - times range:<br>
         [0.0001 - 1] (s), 41 log-steps with 10 per decade between 0.1ms and 1s
 
+    - Notice: This time range was chosen with the primary purpose to match the
+        related frequency-ranges in the AMT or CSEM setups. The visible signal
+        of the anomalies is in the time window from 0.1ms - 10ms,
+        later times can be of interest to benchmark low signal responses and
+        boundary-effects on the transient data.
+
 ## Data format to provide simulation results
 
 - Please provide seperate files for each Rx patch or combination of Rx and Tx
@@ -110,9 +116,9 @@ and receivers at the surface (blue dots); resistivity values are indicated.*
 
 - **File format**
     - Preferably, use suggested file format for uploading responses:
-    **[AMT](./amt_results/custemx/21_11_2026_MT_p1_direct_Rx01.dat)**,
-    **[CSEM](./csem_results/custemx/21_11_2026_Et_p2_direct_Rx01_Tx01.dat)**,
-    **[TEM](./tem_results/custemx/21_11_2026_RA_p1_direct_Rx01_Tx01.dat)**,
+    **[AMT](./amt_results/custemx/17_12_2026_MT_p1_direct_Rx01.dat)**,
+    **[CSEM](./csem_results/custemx/17_12_2026_Et_p2_direct_Rx01_Tx01.dat)**,
+    **[TEM](./tem_results/custemx/22_12_2026_IE_p1_direct_Rx01_Tx01.dat)**,
     - Writer and reader helper functions in Python, which may be easily adapted
     (with AI support) to work with other codes and programming languages are
     available **[HERE](./utils)**
@@ -138,7 +144,6 @@ and receivers at the surface (blue dots); resistivity values are indicated.*
 ![CSEM misfits](./csem_results/custemx/EH_misf_EtEs_p2_profile.png)
 *CSEM misfits.*
 
-![TEM repsonses](./tem_results/custemx/EdB_resp_p1p2_profile.png)
+![TEM repsonses](./tem_results/custemx/EdB_resp_IEvsRA_p2_profile.png)
 *TEM repsonses.*
-![TEM misfits](./tem_results/custemx/EdB_misf_p1p2_profile.png)
-*TEM misfits.*
+

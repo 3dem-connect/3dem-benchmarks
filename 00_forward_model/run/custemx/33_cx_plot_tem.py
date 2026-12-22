@@ -30,7 +30,7 @@ tem = AttrDict(**tem)
 tem2 = read_tem(path + '21_11_2026_RA_p2_direct_Rx01_Tx02.dat')
 tem2 = AttrDict(**tem2)
 
-tem = read_tem(path + '22_12_2026_RA_p1_direct_Rx01_Tx02.dat')
+tem = read_tem(path + '22_12_2026_IE_p2_direct_Rx01_Tx02.dat')
 tem = AttrDict(**tem)
 tem2 = read_tem(path + '22_12_2026_RA_p2_direct_Rx01_Tx02.dat')
 tem2 = AttrDict(**tem2)
@@ -52,18 +52,18 @@ ci = np.array([0, 1, 2, 3, 4, 5])
 ci2=ci
 _, ax = init_fig_ax(tem.cmp[ci], figsize=(20, 12), fd=False)
 
-# for ti in range(len(tem.t)):
-#     plot_line_td(tem.rx, tem.data, tem.cmp[ci], ax=ax,
-#                  ti=ti, time=tem.t[ti], marker='o', markersize=1, tag='RA p1')
-
 for ti in range(len(tem.t)):
-    plot_line_td(tem.rx, tem2.data, tem.cmp[ci], ax=ax,
-                 ti=ti, time=tem.t[ti], linestyle='--', linewidth=0.5, 
+    plot_line_td(tem.rx, tem.data, tem.cmp[ci], ax=ax,
+                 ti=ti, time=tem.t[ti], marker='o', markersize=1, tag='IE p2')
+
+for ti in range(len(tem2.t)):
+    plot_line_td(tem2.rx, tem2.data, tem2.cmp[ci], ax=ax,
+                 ti=ti, time=tem2.t[ti], linestyle='--', linewidth=0.5, 
                  color='0.5', tag='RA p2')
    
-for ti in range(len(tem.t)):
-    plot_line_td(tem3.rx, tem3.data, tem3.cmp[ci2], ax=ax,
-                 ti=ti, time=tem3.t[ti], marker='x', tag='Petgem p1')
+# for ti in range(len(tem.t)):
+#     plot_line_td(tem3.rx, tem3.data, tem3.cmp[ci2], ax=ax, linewidth=0., 
+#                  ti=ti, time=tem3.t[ti], marker='x', tag='Petgem p1')
   
    
 # for ti in range(len(tem.t)):
