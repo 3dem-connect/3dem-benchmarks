@@ -100,8 +100,9 @@ options = ['Et_p1_direct_procn4', 'Es_p1_direct', #'Et_p2_direct', 'Es_p1_direct
 #            'Et_p2_direct_stretched', 'Es_p1_direct_stretched']
 
 
-options = ['Es_p2_direct_stretched', 'Es_p1_direct_stretched',
-           'Et_p2_direct_stretched', 'Es_p1_iterative_stretched']
+options = ['Et_p2_direct_stretched', 'Et_p1_direct_stretched',
+           'Et_p1_direct_procn4', 'Es_p1_iterative_stretched',
+           'Es_p2_iterative_stretched']
             
            
 nf = 0
@@ -119,11 +120,11 @@ for option in options:
                    tag=option, ax=ax, markersize=2)
 
 
-asd
+
 _, ax = init_fig_ax(ci, figsize=(20, 12), fd=True)
 
-mod0 = Results(options[3])
-for option in options[:3]:
+mod0 = Results(options[4])
+for option in options[:4]:
     mod = Results(option)
     ax = plot_line_misfit(mod.mp.rx[ri], mod.tf[nf][ri][ti], 
                           mod0.tf[nf][ri][ti], cmp=ci,

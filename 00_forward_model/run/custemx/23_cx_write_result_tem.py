@@ -20,7 +20,7 @@ from writers_responses import write_tem
 # %%  write TEM responses
 
 mod = Results('Et_p2_direct')
-options = ['RA_p1_direct', 'RA_p2_direct']
+options = ['RA_p1_direct_large', 'RA_p2_direct_large']
 
 for option in options:
     for ipat in range(2):
@@ -30,7 +30,7 @@ for option in options:
                               axis=-1)
         for itx in range(2):
             patch_data = data[itx]
-            filename = f"21_11_2026_{option}_Rx{ipat+1:02d}_Tx{itx+1:02d}.dat"
+            filename = f"22_12_2026_{option}_Rx{ipat+1:02d}_Tx{itx+1:02d}.dat"
             write_tem(
                 "../../tem_results/custemx/" + filename,
                 patch_data,

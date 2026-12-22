@@ -118,7 +118,7 @@ def plot_line_td(pos: np.ndarray, field: np.ndarray, cmp: list[str],
                                 for line in axi.lines])
 
         ymin, ymax = np.nanmin(limits), np.nanmax(limits)
-        linthresh = np.nanmax(np.abs(limits)) * 1e-6
+        linthresh = np.nanmax(np.abs(limits)) * 1e-10
 
         for axi in ax[row, :]:
             axi.set_yscale('symlog', linthresh=linthresh)

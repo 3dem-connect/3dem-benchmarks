@@ -133,9 +133,9 @@ and receivers at the surface (blue dots); resistivity values are indicated.*
 ![AMT misfits](./amt_results/custemx/ZT_misf_p1p2_profile.png)
 *AMT misfits.*
 
-![CSEM repsonses](./csem_results/custemx/EH_resp_EtEs_profile.png)
+![CSEM repsonses](./csem_results/custemx/EH_resp_EtEs_p2_profile.png)
 *CSEM repsonses.*
-![CSEM misfits](./csem_results/custemx/EH_misf_EtEs_profile.png)
+![CSEM misfits](./csem_results/custemx/EH_misf_EtEs_p2_profile.png)
 *CSEM misfits.*
 
 ![TEM repsonses](./tem_results/custemx/EdB_resp_p1p2_profile.png)
