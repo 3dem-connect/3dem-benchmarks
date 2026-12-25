@@ -26,6 +26,9 @@ Results in `inversion_results/emg3d`:
 - Result files: local survey frame (x east, y north), z = elevation (m). `.vts`: subsurface cells draped
   on the topography, `rho` (Ω·m). `_responses.zip`: predicted data at all stations and the inverted
   frequencies, in the format, units and errors of the data files.
+- [`.html`](../../inversion_results/emg3d/25_12_2026_CSEM_start100.html): interactive 3D view (download it
+  and open it in a browser), down to 1 km depth. Red: above 400 Ω·m; blue: below 35 Ω·m; black:
+  transmitters; gray: receivers. The shape of the bodies depends on these thresholds.
 
 ## Limits
 
