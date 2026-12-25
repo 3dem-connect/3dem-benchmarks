@@ -13,6 +13,10 @@ Results in `inversion_results/emg3d`:
 |----------------|------|---------|------|-------------------------------|
 | `CSEM_start100`| CSEM | 100 Ω·m | 0.94 | 1.16                          |
 
+[![3D view of the model](../../inversion_results/emg3d/25_12_2026_CSEM_start100_3d.png)](../../inversion_results/emg3d/25_12_2026_CSEM_start100.html)
+
+*3D view of `CSEM_start100`; interactive version: download the [html file](../../inversion_results/emg3d/25_12_2026_CSEM_start100.html) and open it in a browser.*
+
 ## Setup
 
 - Frequencies: 1, 4, 16, 64 Hz. All stations, 4 transmitters; Ex, Ey, Bx, By, Bz.
