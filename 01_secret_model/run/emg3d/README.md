@@ -13,9 +13,9 @@ Results in `inversion_results/emg3d`:
 |----------------|------|---------|------|-------------------------------|
 | `CSEM_start100`| CSEM | 100 Ω·m | 0.94 | 1.16                          |
 
-[![3D view of the model](../../inversion_results/emg3d/25_12_2026_CSEM_start100_3d.png)](../../inversion_results/emg3d/25_12_2026_CSEM_start100.html)
+[![3D view of the model](../../inversion_results/emg3d/25_12_2026_CSEM_start100_3d.png)](https://nbviewer.org/github/3dem-connect/3dem-benchmarks/blob/edit/01_secret_model/run/emg3d/inversion.ipynb)
 
-*3D view of `CSEM_start100`; interactive version: download the [html file](../../inversion_results/emg3d/25_12_2026_CSEM_start100.html) and open it in a browser.*
+*3D view of `CSEM_start100`; interactive version, also of the coarse model: in `inversion.ipynb`, in Jupyter or in [nbviewer](https://nbviewer.org/github/3dem-connect/3dem-benchmarks/blob/edit/01_secret_model/run/emg3d/inversion.ipynb) (GitHub does not show it).*
 
 ## Setup
 
@@ -30,9 +30,8 @@ Results in `inversion_results/emg3d`:
 - Result files: local survey frame (x east, y north), z = elevation (m). `.vts`: subsurface cells draped
   on the topography, `rho` (Ω·m). `_responses.zip`: predicted data at all stations and the inverted
   frequencies, in the format, units and errors of the data files.
-- [`.html`](../../inversion_results/emg3d/25_12_2026_CSEM_start100.html): interactive 3D view (download it
-  and open it in a browser), down to 1 km depth. Red: above 400 Ω·m; blue: below 35 Ω·m; black:
-  transmitters; gray: receivers. The shape of the bodies depends on these thresholds.
+- 3D view: down to 1 km depth. Red: above 400 Ω·m; blue: below 35 Ω·m; black: transmitters; gray:
+  receivers. The shape of the bodies depends on these thresholds.
 
 ## Limits
 
@@ -44,7 +43,7 @@ Results in `inversion_results/emg3d`:
 ## Cost (laptop, 14 cores, 6 parallel solves)
 
 - `CSEM_start100`: 4 iterations, 42 min, 9 GB.
-- `inversion.ipynb`: 4, 16, 64 Hz, every second station, 200 m cells; 3 iterations, about 20 min, 8 GB.
+- `inversion.ipynb`: 4, 16, 64 Hz, every second station, 200 m cells; 3 iterations, about 20 min, 9 GB.
 
 ## Files
 
@@ -56,6 +55,7 @@ Results in `inversion_results/emg3d`:
 | `check.py` | Signs, emg3d against `empymod`, transpose of the Jacobian |
 | `topography.py` | Responses of a model with and without topography |
 | `plot.py`, `export.py` | Figure and result files |
+| `view3d.py` | Interactive 3D view in the notebook |
 
 ## Run
 

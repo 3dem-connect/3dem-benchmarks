@@ -18,13 +18,13 @@ from topography import read_dem
 DEST = sm.HERE.parent.parent/"inversion_results"/"emg3d"
 
 
-def write_vts(path, grid, res, dem):
-    """Subsurface cells, draped on the topography."""
+def drape(grid, res, dem):
+    """Mesh of the subsurface cells, draped on the topography."""
     x, y, z = np.meshgrid(grid.nodes_x, grid.nodes_y, grid.nodes_z[:-1],
                           indexing="ij")
     mesh = pv.StructuredGrid(x, y, z + dem(x, y))
     mesh.cell_data["rho"] = res[:, :, :-1].ravel("F")
-    mesh.save(path)
+    return mesh
 
 
 def write_emdata(path, freqs, pred):
@@ -74,7 +74,7 @@ def main(name, label, workers=6):
     f = np.load(sm.OUT/f"{name}.npz")
     args = ast.literal_eval(str(f["args"]))
     grid = sm.model_grid(args["width"])
-    write_vts(DEST/f"{label}.vts", grid, f["res"], read_dem())
+    drape(grid, f["res"], read_dem()).save(DEST/f"{label}.vts")
     figure(grid, f["res"]).savefig(DEST/f"{label}.png", dpi=90)
 
     survey = sm.create_survey(args["freqs"], every=1)

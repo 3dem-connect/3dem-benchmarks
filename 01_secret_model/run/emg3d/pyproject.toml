@@ -16,6 +16,7 @@ dependencies = [
     "pyvista",
     "psutil",
     "jupyterlab",
+    "plotly",
 ]
 
 [tool.uv]
