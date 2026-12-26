@@ -1,0 +1,26 @@
+[project]
+name = "secret-model-emg3d"
+version = "0.1.0"
+description = "CSEM inversion of the secret model with emg3d and SimPEG"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "emg3d==1.10.0",
+    "empymod>=2.6.3",
+    "inversion-ideas",
+    "discretize==0.12.0",
+    "simpeg==0.25.2",
+    "numba",
+    "h5py",
+    "xarray",
+    "matplotlib",
+    "pyvista",
+    "psutil",
+    "jupyterlab",
+    "plotly",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+inversion-ideas = { git = "https://github.com/simpeg/inversion-design-ideas", tag = "v0.0.1" }
